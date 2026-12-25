@@ -1,2 +1,0 @@
-# VPS
-VPS Repository
